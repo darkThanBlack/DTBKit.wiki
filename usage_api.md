@@ -201,6 +201,7 @@ static let myRule: [DTB.DateDynamicBarrierItem] = [
     .myTime01, 
     .myTime02, .myFuture()
 ]
-date.dtb.toDynamic(MyManager.myRule)
+
+date.dtb.toDynamic(myRule)
 ```
 

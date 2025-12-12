@@ -1,6 +1,10 @@
-## 如何理解：利用 protocol 和重载实现 Abstruct
+# 进化之路
 
 
+
+# 如何理解：利用 protocol 和重载实现 Abstruct
+
+## V0.0.1
 
 #### 引言
 
@@ -10,10 +14,10 @@
 
 * 同时考虑到工作量的平衡，目前只会对满足：
 
-    * 常用；
-    * 强业务；
+  * 常用；
+  * 强业务；
 
-    等条件的一些方法进行处理。
+  等条件的一些方法进行处理。
 
 
 
@@ -108,6 +112,51 @@ ProjA.label.backgroundColor = .dtb.create(.background01)
 
 #### DTBKitHUD
 
+`````swift
+/// File: DTBKit+Basic.swift
+
+extension StaticWrapper: DTBKitHUD where T: UIView {}
+
+extension Wrapper: DTBKitHUD where Base: UIView {}
+
+/// File: HUD+Basic.swift
+
+/// HUD 抽象接口
+///
+/// See more details in ``Abstract.md``
+public protocol DTBKitHUD {
+    
+    associatedtype HUDMessageType = String
+    
+    associatedtype HUDExtraParam = AnyObject
+    
+    /// Show progress HUD | 菊花圈 收口
+    func showHUD(_ message: HUDMessageType?, _ param: HUDExtraParam?)
+    
+    /// Hide progress HUD | 菊花圈 收口
+    func hideHUD(_ param: HUDExtraParam?)
+}
+
+extension DTBKitHUD {
+    
+    public func showHUD(_ message: HUDMessageType? = nil, _ param: HUDExtraParam? = nil) {
+        assert(false, "this is abstract func")
+    }
+    
+    public func hideHUD(_ param: HUDExtraParam? = nil) {
+        assert(false, "this is abstract func")
+    }
+}
+
+/// File: HUD+Sport.swift
+
+extension XMKitWrapper where Base: UIView {
+  // 重载 showHUD / hideHUD 函数，真正实现
+}
+`````
+
+
+
 #### DTBKitToast
 
 #### DTBKitAlert
@@ -130,6 +179,33 @@ alert: ``UIAlertController`` 样式；
 
 
 
-
-
 [^1]: [泛型约束重载语法](https://zhuanlan.zhihu.com/p/80672557)
+
+
+
+## V1.0.0
+
+* 放弃 protocol - associatedtype 模式，更换为 service - provider 模式。
+
+* 理由：
+
+  * 无法横向依赖：重载后的模块之间是互斥的，
+    * 举例来说，有模块 A 和 B 都重载了 color protocol 的对应方法，实际调用时会出现混乱
+
+  `````swift
+  Extension declares a conformance of imported type 'Decimal' to imported protocol 'Structable'; this will not behave correctly if the owners of 'Foundation' introduce this conformance in the future
+  
+  Add '@retroactive' to silence this warning
+  `````
+
+  Swift 官方增加了 ``@retroactive`` 注解和相关警告用来提示不规范的接口重载。
+
+  
+
+* 放弃 associatedtype
+
+* 理由：
+
+  * 好处是如果业务使用枚举，可以利用类型推断简化调用长度
+  * 业务对 abstract protocol 感知不足
+  * 本质上还是无法规定参数类型和个数，不如直接用 any - as 的形式直接传递
