@@ -4,7 +4,8 @@
 * [[首页|home]]
 
 ### 🚀 使用指南
-* [[某些复杂的 API 使用|usage_api]]
+* [[基础使用指南|usage_common]]
+* [[如果有些 API 你看不明白|usage_api]]
 * [[进阶使用|usage_adv]]
 
 ### 🔧 设计原理
