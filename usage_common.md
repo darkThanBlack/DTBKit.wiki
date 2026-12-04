@@ -28,8 +28,8 @@ let rounded = number.dtb.places(2).doubleValue         // 精度处理
 ```swift
 // ✅ 正确：静态扩展用于创建和构造
 let color = UIColor.dtb.hex("#FF0000")     // 创建颜色
-let font = UIFont.dtb.create("Helvetica", size: 16) // 创建字体
-let date: Date = .dtb.sDate(1577836800)     // 从时间戳创建日期
+let font = UIFont.dtb(size: 16, name: "Helvetica") // 创建字体
+let date: Date = .dtb(s: 1577836800)        // 从时间戳创建日期
 
 // UserDefaults 操作
 UserDefaults.dtb.write("value", key: key)  // 写入
@@ -138,7 +138,7 @@ let format = Date().dtb.format()
 // 获取页面栈顶
 UIViewController.dtb.topMost()?.makeToast("is loading...")
 // 通过类型推断省去前缀
-UILabel().font = .dtb.create("Lora", size: 10)
+UILabel().font = .dtb(size: 10, name: "Lora")
 ```
 
 
@@ -146,5 +146,5 @@ UILabel().font = .dtb.create("Lora", size: 10)
 ## 命名约定
 
 * ``value``，和以 ``value`` 结尾的属性，用于 ``Wrapper`` 的拆箱操作
-* 静态扩展的 ``create`` ，和以 ``create`` 开头的方法，用于快速创建这个类的对象
+* 静态扩展的 ``callAsFunction``（即 ``Type.dtb(...)`` ），用于快速创建或查找这个类的对象
 
